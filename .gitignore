@@ -1,0 +1,338 @@
+# SSH Keys
+ssh_key
+ssh_key.pub
+
+# Quantum API Keys
+ibm_api_key
+qiskit_token
+quantum_credentials
+
+# Terraform / OpenTofu (commit .terraform.lock.hcl for reproducible provider versions)
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+*.tfvars
+!*.tfvars.example
+
+# Encrypted Secrets
+secrets.enc.json
+
+# Local LibTorch (scripts/install-libtorch*.sh|.ps1)
+cpp/.deps/
+# Preset / ad-hoc CMake build tree for cpp training engine (local only)
+cpp/build-training-engine/
+
+# Build Artifacts
+artifacts/
+
+# Training WUI — single working TOML written by Save working config (not for version control)
+configs/training/wui_working.toml
+configs/training/.wui_runpod_targets.json
+*.pyc
+__pycache__/
+*.log
+*.out
+*.tmp
+*.exe~
+
+# Local WUI edge experiment configs (do not commit)
+configs/training/.wui_edge_*.toml
+configs/training/.wui_native_cascade_*.toml
+
+# IDE Configuration
+.vscode/
+.idea/
+.cursor/
+*.swp
+*.swo
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Virtual Environments
+venv/
+env/
+.venv/
+ENV/
+
+# Distribution Files
+dist/
+build/
+*.egg-info/
+*.whl
+*.tar.gz
+
+# Testing
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# DevSecOps: generated scan summary written by scripts/devsecops-workflow.ps1 (not source-controlled)
+security-report.md
+
+# Docker (allow multi-container Dockerfiles and root compose)
+.dockerignore
+!.dockerignore
+Dockerfile*
+!/Dockerfile
+!wui/backend/Dockerfile
+!wui/frontend/Dockerfile
+!containers/Dockerfile.training
+!containers/Dockerfile.serving
+!containers/nginx/Dockerfile
+!containers/wui/Dockerfile
+!containers/wui/Dockerfile.almalinux
+!serverless/Dockerfile
+docker-compose*.yml
+docker-compose*.yaml
+!docker-compose.yml
+
+# OpenSCAP scan outputs
+openscap_report.html
+openscap_results.arf.xml
+
+# Logs
+logs/
+*.log
+
+# Temporary Files
+*.tmp
+*.temp
+.cache/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Database Files
+*.db
+*.sqlite3
+*.sqlite
+
+# Media Files
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.mp4
+*.avi
+
+# Documentation
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+
+# Configuration Files (allow CI and pre-commit)
+*.ini
+*.conf
+*.cfg
+*.yaml
+*.yml
+!.github/**/*.yml
+!.github/**/*.yaml
+!.pre-commit-config.yaml
+!.semgrep.yml
+
+# Backup Files
+*.bak
+*.backup
+*.old
+
+# System Files
+*.pid
+*.seed
+*.pid.lock
+
+# IDE Files
+*.sublime-workspace
+*.sublime-project
+*.code-workspace
+
+# Package Manager Files
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Quantum Simulation Files
+*.qasm
+*.qc
+*.qobj
+*.result
+
+# WASM Cache
+.wasm_cache/
+wasm_cache/
+
+# Intel oneAPI Files
+*.dpcpp
+*.sycl
+*.intel
+
+# Cloud Configuration
+*.cloud
+cloud_config/
+cloud_secrets/
+
+# ML Model Files
+# Optional local BitNet checkout (was a broken submodule gitlink; not versioned)
+models/bitnet/
+*.pth
+*.pt
+*.onnx
+*.model
+
+# Coverage Reports
+.coverage
+coverage.xml
+htmlcov/
+
+# Jupyter Notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# PyCharm Files
+.idea/
+*.iml
+*.iws
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Python
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer
+*.command
+*.sh
+!infra/runpod/tofu.sh
+!scripts/runpod_sync_and_train.example.sh
+!scripts/runpod_prereqs.sh
+!scripts/runpod_bootstrap.sh
+!scripts/runpod_destroy.sh
+!scripts/rebuild-training-wui.sh
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+.venv
+env/
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+# Agent memory (runtime state)
+agents/memory/
