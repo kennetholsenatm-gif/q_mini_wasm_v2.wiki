@@ -1,20 +1,23 @@
-* [Home](Home.md)
-**Architecture**
-  * [Overview](Architecture-Overview.md)
-  * [Ternary State Space](Architecture-Ternary-State-Space.md)
-  * [Stabilizer Tableau](Architecture-Stabilizer-Tableau.md)
-  * [MoE Routing](Architecture-MoE-Routing.md)
-  * [Forward-Forward](Architecture-Forward-Forward.md)
-  * [SYCL Acceleration](Architecture-SYCL-Acceleration.md)
-**API Reference**
-  * [Core API](API-Core-Reference.md)
-**Guides**
-  * [Building](Guides-Building.md)
-  * [SYCL Setup](Guides-SYCL-Setup.md)
-  * [Contributing](Guides-Contributing.md)
-**Research**
-  * [Cognitive Ergonomics](Research-Cognitive-Ergonomics.md)
-  * [Clifford Entanglement](Research-Clifford-Entanglement.md)
-  * [Framework Synthesis](Research-Framework-Synthesis.md)
-**Decisions**
-  * [ADR-001: Ternary](Decisions-ADR-001-Ternary.md)
+﻿[Home](Home)
+
+## Getting Started
+- [Quick Start](Guides-Quick-Start)
+- [Building](Guides-Building)
+- [SYCL Setup](Guides-SYCL-Setup)
+- [Contributing](Guides-Contributing)
+
+## Architecture
+- [Overview](Architecture-Overview)
+- [QGNN](Architecture-QGNN-Architecture)
+- [Stabilizer Tableau](Architecture-Stabilizer-Tableau)
+- [MOE Routing](Architecture-MOE-Routing)
+- [SYCL Acceleration](Architecture-SYCL-Acceleration)
+
+## Research
+- [Quantum Betti Numbers](Research-Quantum-betti-numbers-integration-analysis)
+- [Forward-Forward Training](Research-Autonomous-forward-Forward-training-plan)
+- [QGNN Integration](Research-Repository-analysis-for-qgnn-integration)
+
+## Reference
+- [API Core](API-Core-Reference)
+- [Betti Trace](Betti-Extractor-Trace)
