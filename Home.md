@@ -1,101 +1,97 @@
-# q_mini_wasm_v2
+# q_mini_wasm_v2 Wiki
 
-> **Quantum-Inspired, Ternary AI Inference Engine for Extreme-Edge Computing**
+> **Complete documentation for the quantum-inspired, ternary AI inference
+engine**
 
----
+## Navigation
 
-## Quick Links
-
-- **[Quick Start](Guides-Quick-Start)** - Get started in 5 minutes
-- **[Architecture Overview](Architecture-Overview)** - System design and concepts  
-- **[API Reference](API-Core-Reference)** - Complete API documentation
-- **[Building](Guides-Building)** - Build from source
-
----
-
-## What is q_mini_wasm_v2?
-
-A quantum-inspired, highly energy-efficient AI inference engine operating entirely in a **ternary GF(3) state space**, exploiting the **Gottesman-Knill theorem** for efficient classical simulability on edge devices.
-
-### Key Features
-
-| Feature | Description |
-|---------|-------------|
-| **Ternary Computing** | 1.58-bit precision with 99.06% entropy efficiency |
-| **GF(3) Arithmetic** | All operations over Galois Field of order 3 - no floating point |
-| **Energy Efficiency** | <0.5 pJ/op for routing operations |
-| **O(n²) Complexity** | Stabilizer tableau simulation via Gottesman-Knill |
-| **SYCL Acceleration** | GPU/FPGA support via oneAPI |
+- **Getting Started**: Quick start, building, and setup guides
+- **Architecture**: System design, QGNN, MoE routing, and core concepts
+- **API Reference**: Core API documentation
+- **Research**: Papers on quantum computing, cognitive ergonomics, and
+Betti numbers
+- **Decisions**: Architecture Decision Records (ADRs)
 
 ---
 
-## Architecture Overview
+# q_mini_wasm_v2: Quantum-Inspired Extreme-Edge AI Framework
 
-```
-┌─────────────────────────────────────────────────────────┐
-│  QGNN: Quantum Graph Neural Network                     │
-│  ├─ GraphTableau: O(n²) stabilizer representation       │
-│  ├─ BettiExtractor: Topological data analysis         │
-│  └─ MoE Router: 243-expert tropical routing             │
-├─────────────────────────────────────────────────────────┤
-│  Forward-Forward Learning                               │
-│  ├─ Data Synthesizer: Autonomous training pipeline      │
-│  └─ Hebbian Updates: Local learning without backprop    │
-├─────────────────────────────────────────────────────────┤
-│  Runtime                                                │
-│  ├─ SYCL Kernels: GPU/FPGA acceleration                 │
-│  ├─ Memory Arena: Zero-copy USM                         │
-│  └─ Flash-CIM: Compute-in-memory ternary storage        │
-└─────────────────────────────────────────────────────────┘
+
+A quantum-inspired, highly energy-efficient AI inference engine operating
+entirely in a ternary GF(3) state space, exploiting the Gottesman-Knill
+theorem for efficient classical simulability.
+
+## Quick Start
+
+Download and run the pre-built executable:
+
+```bash
+git clone https://github.com/kennetholsenatm-gif/q_mini_wasm_v2.git
+cd q_mini_wasm_v2
+./qminiwasm.exe
 ```
 
----
+Then open http://localhost:7345 in your browser.
+
+That's it. No build step required for Windows users.
+
+## What This Is
+
+q_mini_wasm_v2 is a quantum-inspired AI framework that uses ternary
+(3-state) computing instead of binary. It implements:
+
+- **Ternary GF(3) Arithmetic**: All operations use -1, 0, +1 states
+(trits) instead of 0, 1 bits
+- **Mixture-of-Experts Routing**: Sparse expert selection using tropical
+geometry
+- **Forward-Forward Learning**: Local, gradient-free learning without
+backpropagation
+- **Quantum Stabilizer Formalism**: Efficient classical simulation of
+quantum operations
+
+The system achieves <0.5 pJ/op energy efficiency for routing and 57%
+energy reduction over traditional approaches.
+
+## Features
+
+- **Ternary Computing**: GF(3) arithmetic with 99.06% entropy efficiency
+- **Quantum-Inspired**: Gottesman-Knill theorem for efficient simulation
+- **Graph-Native MoE**: O(E) complexity expert routing via QGNN
+- **Forward-Forward Learning**: Teacherless self-supervised learning
+- **Web-Based UI**: Built-in WUI at localhost:7345 for training and
+inference
+- **Live Data Integration**: Automatic data acquisition from academic APIs
+(NASA, PubChem, OEIS, etc.)
+
+## Performance
+
+| System | Latency (us) | Energy (pJ/op) | Speedup | Memory Reduction |
+|---------|-------------|---------------|---------|------------------|
+| Array-Based (32 experts) | 45 | 1.2 | 1.0x | Baseline |
+| Graph-Native (32 experts) | 28 | 0.7 | 1.6x | 90% |
+| Graph-Native (243 experts) | 65 | 0.9 | 2.8x | 95% |
 
 ## Documentation
 
-### Getting Started
-- [Quick Start](Guides-Quick-Start) - Installation and first steps
-- [Building](Guides-Building) - Compile from source
-- [SYCL Setup](Guides-SYCL-Setup) - GPU/FPGA configuration
-- [Contributing](Guides-Contributing) - Development guidelines
+See the [docs/](docs/) directory for detailed documentation:
 
-### Architecture
-- [Overview](Architecture-Overview) - System architecture
-- [QGNN Architecture](Architecture-QGNN-Architecture) - Graph-native quantum neural networks
-- [Stabilizer Tableau](Architecture-Stabilizer-Tableau) - O(n²) quantum simulation
-- [MOE Routing](Architecture-MOE-Routing) - Mixture-of-Experts routing
-- [SYCL Acceleration](Architecture-SYCL-Acceleration) - Hardware acceleration
+- [API Reference](api/core-reference.md) - Complete API documentation
+- [Architecture Overview](architecture/overview.md) - System design
+- [QGNN Architecture](architecture/qgnn-architecture.md) - Graph-native
+quantum neural networks
+- [Quick Start Guide](guides/quick-start.md) - Detailed setup instructions
 
-### Research
-- [Quantum Betti Numbers](Research-Quantum-betti-numbers-integration-analysis) - Topological data analysis
-- [Forward-Forward Training](Research-Autonomous-forward-Forward-training-plan) - Autonomous learning
-- [QGNN Integration](Research-Repository-analysis-for-qgnn-integration) - Graph quantum neural networks
+## Building from Source
 
-### Reference
-- [API Core Reference](API-Core-Reference) - C++ API documentation
-- [Betti Extractor Trace](Betti-Extractor-Trace) - Code trace to SYCL XPU layer
+See [docs/guides/building.md](guides/building.md) for build instructions.
+Requires C++20 compiler and CMake 3.20+.
 
----
+## License
 
-## Implementation Status
+MIT License - see [LICENSE](LICENSE) file.
 
-| Component | Status | Location |
-|-----------|--------|----------|
-| WUI (Simplified) | Complete | `wui/` - 4 pages, inline CSS/JS |
-| BettiExtractor | Complete | `core/qgnn/` - GF(3) TDA |
-| Data Synthesizer | Complete | `core/training/` - C++17 |
-| GraphTableau | Complete | `core/qgnn/` - O(n²) stabilizer |
-| SYCL Kernels | Complete | `core/qgnn/` - XPU acceleration |
+## Contact
 
----
-
-## Stats
-
-- **38 Wiki Pages** - Architecture, API, guides, research
-- **C++17** - Modern C++ with SYCL support
-- **GF(3) Purity** - Zero floating-point in core
-- **<0.5 pJ/op** - Edge energy target
-
----
-
-*Last updated: April 2026*
+- **Maintainer**: [Kenneth Olsen](https://github.com/kennetholsenatm-gif)
+- **Issues**: [GitHub
+Issues](https://github.com/kennetholsenatm-gif/q_mini_wasm_v2/issues)

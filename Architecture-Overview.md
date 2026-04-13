@@ -343,3 +343,5 @@ RuntimeConfig config{
 - [Ternary State Space](Ternary State Space) - GF(3) arithmetic details
 - [Stabilizer Tableau](Stabilizer Tableau) - Clifford gate operations
 - [Build Guide](Guides-Building.md) - Build instructions
+- [Runtime → SYCL Traceability](Runtime To SYCL Traceability) - Verified
+execution-path mapping and gap register
